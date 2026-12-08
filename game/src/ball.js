@@ -33,7 +33,7 @@ export class Ball {
     const r = CONFIG.ballRadius;
     const speed = Math.hypot(this.vel.x, this.vel.y);
 
-    // 1. Trail of three fading white dots behind ball when speed > 300
+    // Trail of three fading white dots behind ball when speed > 300 px/s
     if (speed > 300) {
       ctx.save();
       const angle = Math.atan2(this.vel.y, this.vel.x);
@@ -41,7 +41,7 @@ export class Ball {
         const trailDist = i * 12;
         const tx = this.pos.x - Math.cos(angle) * trailDist;
         const ty = this.pos.y - Math.sin(angle) * trailDist;
-        const alpha = 0.35 / (i * 1.2);
+        const alpha = 0.4 / (i * 1.2);
         const dotR = r * (1 - i * 0.2);
 
         ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
@@ -52,7 +52,7 @@ export class Ball {
       ctx.restore();
     }
 
-    // 2. Stronger soft elliptical shadow
+    // Soft dark shadow offset under the ball
     ctx.save();
     ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
     ctx.beginPath();
@@ -61,7 +61,7 @@ export class Ball {
     ctx.fill();
     ctx.restore();
 
-    // 3. Main ball body & pattern
+    // Main ball body and rotating pattern
     ctx.save();
     ctx.translate(this.pos.x, this.pos.y);
 
@@ -70,14 +70,16 @@ export class Ball {
     ctx.beginPath();
     ctx.arc(0, 0, r, 0, Math.PI * 2);
     ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = COLORS.ballPattern;
+
+    // Thin white outline
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#ffffff';
     ctx.stroke();
 
-    // Rotate pattern and seams according to spin
+    // Rotate pattern and seams as the ball travels/spins
     ctx.rotate(this.spin);
 
-    // Bold dark pentagon
+    // Bold dark pentagon in the middle
     ctx.fillStyle = COLORS.ballPattern;
     ctx.beginPath();
     const pentRadius = r * 0.42;

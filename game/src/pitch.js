@@ -159,29 +159,29 @@ export function drawPitch(ctx, CONFIG, COLORS, t) {
   const goalTop = pMidY - goalW / 2;
 
   // Left Goal
-  // Light goal mouth shading inside
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+  // Slightly darker shaded goal mouth
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
   ctx.fillRect(pLeft - goalDepth, goalTop, goalDepth, goalW);
 
-  // Bright net mesh inside goal box
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+  // Bright white net mesh inside goal box filling the goal depth
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
   ctx.lineWidth = 1;
-  for (let x = pLeft - goalDepth; x <= pLeft; x += 6) {
+  for (let x = pLeft - goalDepth; x <= pLeft; x += 5) {
     ctx.beginPath();
     ctx.moveTo(x, goalTop);
     ctx.lineTo(x, goalTop + goalW);
     ctx.stroke();
   }
-  for (let y = goalTop; y <= goalTop + goalW; y += 6) {
+  for (let y = goalTop; y <= goalTop + goalW; y += 5) {
     ctx.beginPath();
     ctx.moveTo(pLeft - goalDepth, y);
     ctx.lineTo(pLeft, y);
     ctx.stroke();
   }
 
-  // Thick white posts and frame
-  ctx.strokeStyle = COLORS.goalPosts;
-  ctx.lineWidth = 5;
+  // Two thick white posts and a crossbar drawn at the left end
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 6;
   ctx.beginPath();
   // Top post to back
   ctx.moveTo(pLeft, goalTop);
@@ -194,38 +194,38 @@ export function drawPitch(ctx, CONFIG, COLORS, t) {
   ctx.lineTo(pLeft - goalDepth, goalTop + goalW);
   ctx.stroke();
 
-  // White goal line across the mouth
-  ctx.strokeStyle = COLORS.line;
-  ctx.lineWidth = 4;
+  // Bright white goal line across the mouth
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 5;
   ctx.beginPath();
   ctx.moveTo(pLeft, goalTop);
   ctx.lineTo(pLeft, goalTop + goalW);
   ctx.stroke();
 
   // Right Goal
-  // Light goal mouth shading inside
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+  // Slightly darker shaded goal mouth
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
   ctx.fillRect(pRight, goalTop, goalDepth, goalW);
 
-  // Bright net mesh inside goal box
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+  // Bright white net mesh inside goal box filling the goal depth
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
   ctx.lineWidth = 1;
-  for (let x = pRight; x <= pRight + goalDepth; x += 6) {
+  for (let x = pRight; x <= pRight + goalDepth; x += 5) {
     ctx.beginPath();
     ctx.moveTo(x, goalTop);
     ctx.lineTo(x, goalTop + goalW);
     ctx.stroke();
   }
-  for (let y = goalTop; y <= goalTop + goalW; y += 6) {
+  for (let y = goalTop; y <= goalTop + goalW; y += 5) {
     ctx.beginPath();
     ctx.moveTo(pRight, y);
     ctx.lineTo(pRight + goalDepth, y);
     ctx.stroke();
   }
 
-  // Thick white posts and frame
-  ctx.strokeStyle = COLORS.goalPosts;
-  ctx.lineWidth = 5;
+  // Two thick white posts and a crossbar drawn at the right end
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 6;
   ctx.beginPath();
   // Top post to back
   ctx.moveTo(pRight, goalTop);
@@ -238,9 +238,9 @@ export function drawPitch(ctx, CONFIG, COLORS, t) {
   ctx.lineTo(pRight + goalDepth, goalTop + goalW);
   ctx.stroke();
 
-  // White goal line across the mouth
-  ctx.strokeStyle = COLORS.line;
-  ctx.lineWidth = 4;
+  // Bright white goal line across the mouth
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 5;
   ctx.beginPath();
   ctx.moveTo(pRight, goalTop);
   ctx.lineTo(pRight, goalTop + goalW);
